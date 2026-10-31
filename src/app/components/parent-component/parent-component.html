@@ -1,0 +1,12 @@
+<div class="parent-box">
+  <h2>ĐÂY ĐANG Ở COMPONENT CHA</h2>
+  <app-child-component
+    [title]="userName"
+    [age]="userAge"
+    [xinchao]="xinchao"
+    (messageEventThamSo) = "receiveMessage($event)">
+  </app-child-component>
+  <p>DỮ LIỆU ĐƯỢC NHẬN TỪ THẰNG CON: {{ bien_nhan_du_lieu_tu_con }}</p>
+</div>
+
+

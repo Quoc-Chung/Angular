@@ -1,0 +1,84 @@
+<div class="form-container">
+  <h2>Form Demo</h2>
+
+  <!-- 1. TEXT INPUT -->
+  <div class="form-group">
+    <label>Họ tên:</label>
+    <input
+      type="text"
+      [value]="fullName"
+      (input)="fullName = $event.target.value"
+      placeholder="Nhập họ tên"
+    />
+    <p class="preview-text">Giá trị: {{ fullName }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Thành phố:</label>
+    <select [(ngModel)]="city">
+      <option value="" disabled>-- Chọn thành phố --</option>
+      <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+    </select>
+    <p class="preview-text">Đã chọn: {{ city }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Sở thích:</label>
+    <div class="checkbox-list">
+      <label>
+        <input type="checkbox" [(ngModel)]="hobbies.reading" />
+        Đọc sách
+      </label>
+      <label>
+        <input type="checkbox" [(ngModel)]="hobbies.music" />
+        Âm nhạc
+      </label>
+      <label>
+        <input type="checkbox" [(ngModel)]="hobbies.sport" />
+        Thể thao
+      </label>
+    </div>
+  </div>
+
+  <!-- 4. RADIO BUTTON -->
+  <div class="form-group">
+    <label>Giới tính:</label>
+    <div class="radio-list">
+      <label>
+        <input type="radio" name="gender" value="male" [(ngModel)]="gender" />
+        Nam
+      </label>
+      <label>
+        <input type="radio" name="gender" value="female" [(ngModel)]="gender" />
+        Nữ
+      </label>
+      <label>
+        <input type="radio" name="gender" value="other" [(ngModel)]="gender" />
+        Khác
+      </label>
+    </div>
+    <p class="preview-text">Đã chọn: {{ gender }}</p>
+  </div>
+
+  <!-- 5. CHỌN ẢNH + PREVIEW -->
+  <div class="form-group">
+    <label>Ảnh đại diện:</label>
+    <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+
+    <div class="image-preview" *ngIf="imagePreview">
+      <img [src]="imagePreview" alt="Preview ảnh" />
+      <button type="button" (click)="removeImage()">Xóa ảnh</button>
+    </div>
+  </div>
+
+  <!-- 6. GỬI FILE BẤT KỲ -->
+  <div class="form-group">
+    <label>File đính kèm:</label>
+    <input type="file" accept=".pdf,.doc,.docx" (change)="onFileSelected($event)" />
+    <p class="preview-text" *ngIf="selectedFile">
+      Đã chọn: {{ selectedFile.name }} ({{ (selectedFile.size / 1024).toFixed(1) }} KB)
+    </p>
+  </div>
+
+  <button class="submit-btn" (click)="onSubmit()">Gửi form</button>
+</div>
